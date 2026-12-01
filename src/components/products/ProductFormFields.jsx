@@ -43,6 +43,9 @@ function Required() {
  *  showPreview – show the image preview box
  *  previewCaption, plainPreview – passed to <ImagePreview>
  *  markChanges – show an amber dot next to labels of edited fields (Edit page)
+ *
+ * Note: this component renders fields only. The parent page wraps it in a
+ * <form>, adds the submit/cancel buttons and sends the POST (add) or PATCH (edit).
  */
 export default function ProductFormFields({
   form,
@@ -114,13 +117,14 @@ export default function ProductFormFields({
         <div className="field">
           <label htmlFor={id('price')} className="field__label">
             Price ($) <Required />
-          {dot('price')}
+            {dot('price')}
           </label>
           <input
             {...bind('price')}
             type="number"
             inputMode="decimal"
             step="0.01"
+            min="0.01"
             className="input"
             placeholder="0.00"
             aria-required="true"
@@ -136,13 +140,14 @@ export default function ProductFormFields({
         <div className="field">
           <label htmlFor={id('stock')} className="field__label">
             Stock <Required />
-          {dot('stock')}
+            {dot('stock')}
           </label>
           <input
             {...bind('stock')}
             type="number"
             inputMode="numeric"
             step="1"
+            min="0"
             className="input"
             placeholder="0"
             aria-required="true"
@@ -181,6 +186,7 @@ export default function ProductFormFields({
           placeholder="Tell customers what makes this product special…"
           maxLength={1000}
         />
+        {errorText('description')}
       </div>
 
       <div className="field">
